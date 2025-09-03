@@ -3,20 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dick voor Rotterdam - Portfolio</title>
+    <title>Dick voor Rotterdam - Digital Arsenal</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        :root {
+            --primary-green: #00ff41;
+            --secondary-green: #008f11;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #000000;
+            --terminal-bg: #1a1a1a;
+            --border-color: #333;
+            --text-primary: #00ff41;
+            --text-secondary: #cccccc;
+            --text-muted: #666666;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--dark-bg);
+            color: var(--text-secondary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Matrix rain effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .matrix-char {
+            position: absolute;
+            color: var(--primary-green);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            animation: matrix-fall linear infinite;
+        }
+
+        @keyframes matrix-fall {
+            0% { transform: translateY(-100vh); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
         }
 
         .container {
@@ -25,342 +64,502 @@
             padding: 20px;
         }
 
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
+        /* Terminal-style header */
+        .terminal {
+            background: var(--terminal-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
             margin-bottom: 30px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.1);
         }
 
-        h1 {
-            color: #2c3e50;
-            font-size: 3rem;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        .subtitle {
-            color: #7f8c8d;
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-        }
-
-        .nav {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        .nav-item {
-            padding: 10px 20px;
-            background: #3498db;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .nav-item:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .hero {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 40px;
-            margin-bottom: 30px;
-            text-align: center;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        }
-
-        .hero h2 {
-            color: #2c3e50;
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: #555;
-            max-width: 600px;
-            margin: 0 auto 30px;
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .product-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .product-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, #3498db, #2980b9);
-            border-radius: 50%;
-            margin: 0 auto 20px;
+        .terminal-header {
+            background: var(--border-color);
+            padding: 10px 15px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            color: white;
+            gap: 8px;
         }
 
-        .product-title {
-            color: #2c3e50;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            text-align: center;
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
         }
 
-        .product-description {
-            color: #555;
-            margin-bottom: 20px;
+        .terminal-button.close { background: #ff5f57; }
+        .terminal-button.minimize { background: #ffbd2e; }
+        .terminal-button.maximize { background: #28ca42; }
+
+        .terminal-title {
+            margin-left: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .terminal-content {
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
             line-height: 1.6;
         }
 
-        .product-links {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
+        .prompt {
+            color: var(--primary-green);
         }
 
-        .btn {
-            padding: 10px 20px;
-            background: #3498db;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
+        .command {
+            color: var(--text-primary);
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+        }
+
+        .output {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* ASCII Art Header */
+        .ascii-header {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1;
+            color: var(--primary-green);
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+            margin-bottom: 20px;
+            white-space: pre;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .product-terminal {
+            background: var(--terminal-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
             transition: all 0.3s ease;
-            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .product-terminal:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .product-terminal:hover .product-content {
+            background: linear-gradient(45deg, rgba(0, 255, 65, 0.05), transparent);
+        }
+
+        .product-header {
+            background: var(--border-color);
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-content {
+            padding: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .product-name {
+            color: var(--primary-green);
+            font-size: 18px;
             font-weight: 500;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
         }
 
-        .btn:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
+        .product-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
         }
 
-        .btn-secondary {
-            background: #95a5a6;
-        }
-
-        .btn-secondary:hover {
-            background: #7f8c8d;
-        }
-
-        footer {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            margin-top: 30px;
-        }
-
-        .social-links {
+        .product-meta {
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 20px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
         }
 
-        .social-link {
-            color: #3498db;
-            font-size: 1.5rem;
+        .status-online {
+            color: var(--primary-green);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        /* Hacker-style buttons */
+        .btn-hack {
+            display: inline-block;
+            padding: 12px 20px;
+            background: transparent;
+            border: 2px solid var(--secondary-green);
+            color: var(--primary-green);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 500;
             transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .social-link:hover {
-            color: #2980b9;
-            transform: scale(1.2);
+        .btn-hack:hover {
+            background: var(--primary-green);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+            text-shadow: none;
         }
 
+        .btn-hack::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-hack:hover::before {
+            left: 100%;
+        }
+
+        /* System info footer */
+        .system-info {
+            background: var(--terminal-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 12px;
+        }
+
+        .system-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+        }
+
+        .stat-value {
+            color: var(--primary-green);
+        }
+
+        /* Glitch effect for title */
+        .glitch {
+            position: relative;
+            color: var(--primary-green);
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
             .container {
                 padding: 10px;
             }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            .hero h2 {
-                font-size: 2rem;
-            }
-
+            
             .products-grid {
                 grid-template-columns: 1fr;
             }
-
-            .nav {
-                flex-direction: column;
-                align-items: center;
+            
+            .ascii-header {
+                font-size: 8px;
             }
+            
+            .system-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Typing animation */
+        .typing::after {
+            content: '|';
+            animation: cursor 1s infinite;
+        }
+
+        @keyframes cursor {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
         }
     </style>
 </head>
 <body>
+    <div class="matrix-bg" id="matrix"></div>
+    
     <div class="container">
-        <header>
-            <h1>Dick voor Rotterdam</h1>
-            <p class="subtitle">Digitale Innovaties & Projecten</p>
-            <nav class="nav">
-                <a href="#home" class="nav-item">Home</a>
-                <a href="#projecten" class="nav-item">Projecten</a>
-                <a href="#over" class="nav-item">Over Mij</a>
-                <a href="#contact" class="nav-item">Contact</a>
-            </nav>
-        </header>
+        <!-- Main Terminal -->
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="terminal-button close"></div>
+                <div class="terminal-button minimize"></div>
+                <div class="terminal-button maximize"></div>
+                <div class="terminal-title">dick@rotterdam:~$</div>
+            </div>
+            <div class="terminal-content">
+                <pre class="ascii-header">
+██████╗ ██╗ ██████╗██╗  ██╗    ██╗   ██╗ ██████╗  ██████╗ ██████╗ 
+██╔══██╗██║██╔════╝██║ ██╔╝    ██║   ██║██╔═══██╗██╔═══██╗██╔══██╗
+██║  ██║██║██║     █████╔╝     ██║   ██║██║   ██║██║   ██║██████╔╝
+██║  ██║██║██║     ██╔═██╗     ╚██╗ ██╔╝██║   ██║██║   ██║██╔══██╗
+██████╔╝██║╚██████╗██║  ██╗     ╚████╔╝ ╚██████╔╝╚██████╔╝██║  ██║
+╚═════╝ ╚═╝ ╚═════╝╚═╝  ╚═╝      ╚═══╝   ╚═════╝  ╚═════╝ ╚═╝  ╚═╝
+                    ██████╗  ██████╗ ████████╗████████╗███████╗██████╗ ██████╗  █████╗ ███╗   ███╗
+                    ██╔══██╗██╔═══██╗╚══██╔══╝╚══██╔══╝██╔════╝██╔══██╗██╔══██╗██╔══██╗████╗ ████║
+                    ██████╔╝██║   ██║   ██║      ██║   █████╗  ██████╔╝██║  ██║███████║██╔████╔██║
+                    ██╔══██╗██║   ██║   ██║      ██║   ██╔══╝  ██╔══██╗██║  ██║██╔══██║██║╚██╔╝██║
+                    ██║  ██║╚██████╔╝   ██║      ██║   ███████╗██║  ██║██████╔╝██║  ██║██║ ╚═╝ ██║
+                    ╚═╝  ╚═╝ ╚═════╝    ╚═╝      ╚═╝   ╚══════╝╚═╝  ╚═╝╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝
+</pre>
+                <div class="output">
+                    <span class="prompt">dick@rotterdam:~$</span> <span class="command">whoami</span><br>
+                    <span class="typing">Digital innovator | Rotterdam tech architect</span>
+                </div>
+                <div class="output">
+                    <span class="prompt">dick@rotterdam:~$</span> <span class="command">ls -la projects/</span><br>
+                    total 3 <span class="status-online">● ONLINE</span>
+                </div>
+            </div>
+        </div>
 
-        <section id="home" class="hero">
-            <h2>Welkom bij mijn Portfolio</h2>
-            <p>Hier vind je al mijn digitale projecten en subproducten. Van webapplicaties tot innovatieve tools - ontdek wat ik allemaal maak voor Rotterdam en daarbuiten.</p>
-        </section>
-
-        <section id="projecten" class="products-grid">
-            <div class="product-card">
-                <div class="product-icon">🌐</div>
-                <h3 class="product-title">Web Platform</h3>
-                <p class="product-description">Een moderne webapplicatie gebouwd met de nieuwste technologieën. Gebruiksvriendelijk en responsief ontwerp.</p>
-                <div class="product-links">
-                    <a href="#" class="btn">Live Demo</a>
-                    <a href="#" class="btn btn-secondary">GitHub</a>
+        <!-- Products Grid -->
+        <div class="products-grid">
+            <!-- Sturingsmodel SB -->
+            <div class="product-terminal">
+                <div class="product-header">
+                    <div class="terminal-button close"></div>
+                    <div class="terminal-button minimize"></div>
+                    <div class="terminal-button maximize"></div>
+                    <div class="terminal-title">sturingsmodel_sb.exe</div>
+                </div>
+                <div class="product-content">
+                    <div class="product-name">./sturingsmodel_sb</div>
+                    <div class="product-meta">
+                        <span>STATUS: <span class="status-online">ONLINE</span></span>
+                        <span>TYPE: WEB_APP</span>
+                    </div>
+                    <div class="product-description">
+                        Een geavanceerd sturingsmodel systeem voor strategische besluitvorming en procesoptimalisatie. 
+                        Real-time data analyse en voorspellende modellen voor organisaties.
+                    </div>
+                    <div class="output">
+                        <span class="prompt">$</span> <span class="command">./launch --production</span><br>
+                        <span style="color: var(--primary-green);">✓ System initialized</span><br>
+                        <span style="color: var(--primary-green);">✓ Database connected</span><br>
+                        <span style="color: var(--primary-green);">✓ Ready for deployment</span>
+                    </div>
+                    <a href="https://sturingsmodelsb.netlify.app" target="_blank" class="btn-hack">EXECUTE</a>
                 </div>
             </div>
 
-            <div class="product-card">
-                <div class="product-icon">📱</div>
-                <h3 class="product-title">Mobile App</h3>
-                <p class="product-description">Een innovatieve mobiele applicatie die het dagelijks leven in Rotterdam verbetert. Beschikbaar voor iOS en Android.</p>
-                <div class="product-links">
-                    <a href="#" class="btn">App Store</a>
-                    <a href="#" class="btn btn-secondary">Play Store</a>
+            <!-- Nicole Connected Universe -->
+            <div class="product-terminal">
+                <div class="product-header">
+                    <div class="terminal-button close"></div>
+                    <div class="terminal-button minimize"></div>
+                    <div class="terminal-button maximize"></div>
+                    <div class="terminal-title">nicole_universe.exe</div>
+                </div>
+                <div class="product-content">
+                    <div class="product-name">./nicole_connected_universe</div>
+                    <div class="product-meta">
+                        <span>STATUS: <span class="status-online">ONLINE</span></span>
+                        <span>TYPE: NETWORK_PLATFORM</span>
+                    </div>
+                    <div class="product-description">
+                        Een innovatief netwerk platform dat verbindingen visualiseert tussen mensen, projecten en ideeën. 
+                        AI-gedreven matching systeem voor optimale collaboraties.
+                    </div>
+                    <div class="output">
+                        <span class="prompt">$</span> <span class="command">./scan --network-topology</span><br>
+                        <span style="color: var(--primary-green);">✓ Neural networks active</span><br>
+                        <span style="color: var(--primary-green);">✓ Connection matrix loaded</span><br>
+                        <span style="color: var(--primary-green);">✓ Universe mapped</span>
+                    </div>
+                    <a href="https://nicoleconnecteduniverse.netlify.app" target="_blank" class="btn-hack">CONNECT</a>
                 </div>
             </div>
 
-            <div class="product-card">
-                <div class="product-icon">⚡</div>
-                <h3 class="product-title">API Service</h3>
-                <p class="product-description">Een krachtige API service die developers helpt om snel en efficiënt applicaties te bouwen met Rotterdam data.</p>
-                <div class="product-links">
-                    <a href="#" class="btn">Documentatie</a>
-                    <a href="#" class="btn btn-secondary">GitHub</a>
+            <!-- Nota Planning Mozafar -->
+            <div class="product-terminal">
+                <div class="product-header">
+                    <div class="terminal-button close"></div>
+                    <div class="terminal-button minimize"></div>
+                    <div class="terminal-button maximize"></div>
+                    <div class="terminal-title">nota_planning.exe</div>
+                </div>
+                <div class="product-content">
+                    <div class="product-name">./nota_planning_mozafar</div>
+                    <div class="product-meta">
+                        <span>STATUS: <span class="status-online">ONLINE</span></span>
+                        <span>TYPE: PLANNING_SYSTEM</span>
+                    </div>
+                    <div class="product-description">
+                        Intelligent planning en nota beheer systeem met automatische workflow optimization. 
+                        Machine learning algoritmes voor efficiënte resource allocatie en tijdmanagement.
+                    </div>
+                    <div class="output">
+                        <span class="prompt">$</span> <span class="command">./optimize --planning-matrix</span><br>
+                        <span style="color: var(--primary-green);">✓ AI scheduler activated</span><br>
+                        <span style="color: var(--primary-green);">✓ Workflow optimized</span><br>
+                        <span style="color: var(--primary-green);">✓ System ready</span>
+                    </div>
+                    <a href="https://notaplanningmozafar.netlify.app" target="_blank" class="btn-hack">DEPLOY</a>
                 </div>
             </div>
+        </div>
 
-            <div class="product-card">
-                <div class="product-icon">🎨</div>
-                <h3 class="product-title">Design Tool</h3>
-                <p class="product-description">Een creatieve tool voor designers en developers om snel prototypes en mockups te maken.</p>
-                <div class="product-links">
-                    <a href="#" class="btn">Probeer Nu</a>
-                    <a href="#" class="btn btn-secondary">Tutorial</a>
+        <!-- System Info -->
+        <div class="system-info">
+            <div class="glitch">SYSTEM DIAGNOSTICS</div>
+            <br>
+            <div class="system-stats">
+                <div class="stat-item">
+                    <span class="stat-label">UPTIME:</span>
+                    <span class="stat-value" id="uptime">365d 12h 34m</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">ACTIVE PROJECTS:</span>
+                    <span class="stat-value">3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">DEPLOYMENT STATUS:</span>
+                    <span class="stat-value">OPERATIONAL</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">LOCATION:</span>
+                    <span class="stat-value">ROTTERDAM, NL</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">SECURITY LEVEL:</span>
+                    <span class="stat-value">MAXIMUM</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">LAST COMMIT:</span>
+                    <span class="stat-value" id="timestamp">2024-12-09 15:42:33</span>
                 </div>
             </div>
-
-            <div class="product-card">
-                <div class="product-icon">📊</div>
-                <h3 class="product-title">Analytics Dashboard</h3>
-                <p class="product-description">Een uitgebreid dashboard voor data-analyse en visualisatie. Perfect voor het monitoren van trends en statistieken.</p>
-                <div class="product-links">
-                    <a href="#" class="btn">Dashboard</a>
-                    <a href="#" class="btn btn-secondary">Meer Info</a>
-                </div>
+            <br>
+            <div class="output">
+                <span class="prompt">dick@rotterdam:~$</span> <span class="command">contact --secure-channel</span><br>
+                📧 <span style="color: var(--primary-green);">dick@rotterdam.digital</span> | 💻 <span style="color: var(--primary-green);">github.com/dscholtus</span>
             </div>
-
-            <div class="product-card">
-                <div class="product-icon">🔧</div>
-                <h3 class="product-title">Development Tools</h3>
-                <p class="product-description">Een collectie van handige development tools en utilities om het ontwikkelproces te versnellen.</p>
-                <div class="product-links">
-                    <a href="#" class="btn">Download</a>
-                    <a href="#" class="btn btn-secondary">GitHub</a>
-                </div>
-            </div>
-        </section>
-
-        <footer>
-            <h3>Contact & Verbinding</h3>
-            <p>Geïnteresseerd in samenwerking of heb je vragen over een van mijn projecten?</p>
-            <div class="social-links">
-                <a href="#" class="social-link" title="GitHub">💻</a>
-                <a href="#" class="social-link" title="LinkedIn">💼</a>
-                <a href="#" class="social-link" title="Twitter">🐦</a>
-                <a href="mailto:contact@dickvoorrotterdam.nl" class="social-link" title="Email">📧</a>
-            </div>
-            <p style="margin-top: 20px; color: #7f8c8d;">© 2024 Dick voor Rotterdam. Gemaakt met ❤️ voor Rotterdam.</p>
-        </footer>
+        </div>
     </div>
 
     <script>
-        // Smooth scrolling voor navigatie links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
+        // Matrix rain effect
+        function createMatrixRain() {
+            const matrix = document.getElementById('matrix');
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            
+            function createChar() {
+                const char = document.createElement('div');
+                char.className = 'matrix-char';
+                char.textContent = chars[Math.floor(Math.random() * chars.length)];
+                char.style.left = Math.random() * window.innerWidth + 'px';
+                char.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                char.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                matrix.appendChild(char);
+                
+                setTimeout(() => {
+                    char.remove();
+                }, 5000);
+            }
+            
+            setInterval(createChar, 100);
+        }
+
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const timestamp = now.toISOString().replace('T', ' ').substring(0, 19);
+            document.getElementById('timestamp').textContent = timestamp;
+        }
+
+        // Update uptime
+        function updateUptime() {
+            const start = new Date('2024-01-01');
+            const now = new Date();
+            const diff = now - start;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById('uptime').textContent = `${days}d ${hours}h ${minutes}m`;
+        }
+
+        // Glitch effect on hover
+        document.querySelectorAll('.product-terminal').forEach(terminal => {
+            terminal.addEventListener('mouseenter', function() {
+                const name = this.querySelector('.product-name');
+                name.style.animation = 'glitch 0.3s ease-in-out';
+                setTimeout(() => {
+                    name.style.animation = '';
+                }, 300);
             });
         });
 
-        // Parallax effect voor achtergrond
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            document.body.style.backgroundPosition = `center ${scrolled * 0.5}px`;
-        });
+        // Initialize
+        createMatrixRain();
+        updateTimestamp();
+        updateUptime();
+        
+        // Update every minute
+        setInterval(updateTimestamp, 60000);
+        setInterval(updateUptime, 60000);
 
-        // Fade in animatie voor cards
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
+        // Terminal typing effect
+        const typingElements = document.querySelectorAll('.typing');
+        typingElements.forEach(element => {
+            const text = element.textContent;
+            element.textContent = '';
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
                 }
-            });
-        }, observerOptions);
-
-        // Observeer alle product cards
-        document.querySelectorAll('.product-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(card);
+            };
+            setTimeout(typeWriter, 1000);
         });
     </script>
 </body>
